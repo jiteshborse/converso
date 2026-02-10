@@ -17,16 +17,17 @@ export enum Subject {
   business = "business",
 }
 
-type Companion = Models.DocumentList<Models.Document> & {
+export type Companion = Models.DocumentList<Models.Document> & {
   $id: string;
   name: string;
   subject: Subject;
   topic: string;
   duration: number;
+  author: string;
   bookmarked?: boolean;
 };
 
-interface CreateCompanion {
+export interface CreateCompanion {
   name: string;
   subject: string;
   topic: string;
@@ -35,7 +36,7 @@ interface CreateCompanion {
   duration: number;
 }
 
-interface GetAllCompanions {
+export interface GetAllCompanions {
   limit?: number;
   page?: number;
   subject?: string | string[];
@@ -79,4 +80,6 @@ interface CompanionComponentProps {
   userImage: string;
   voice: string;
   style: string;
+  authorId: string;
+  currentUserId: string;
 }

@@ -3,6 +3,7 @@ import CompanionCard from "@/app/components/CompanionCard";
 import { getSubjectColor } from "@/lib/utils";
 import SearchInput from "@/app/components/SearchInput";
 import SubjectFilter from "@/app/components/SubjectFilter";
+import { currentUser } from "@clerk/nextjs/server";
 
 interface SearchParams {
   searchParams: Promise<{
@@ -15,6 +16,9 @@ const CompanionsLibrary = async ({ searchParams }: SearchParams) => {
   const filters = await searchParams;
   const subject = filters.subject ? filters.subject : "";
   const topic = filters.topic ? filters.topic : "";
+
+  const user = await currentUser();
+  const currentUserId = user?.id ?? null;
 
   const companions = await getAllCompanions({ subject, topic });
 
@@ -33,6 +37,7 @@ const CompanionsLibrary = async ({ searchParams }: SearchParams) => {
             key={companion.id}
             {...companion}
             color={getSubjectColor(companion.subject)}
+            currentUserId={currentUserId}
           />
         ))}
       </section>

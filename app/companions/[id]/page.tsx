@@ -14,7 +14,7 @@ const CompanionSession = async ({ params }: CompanionSessionPageProps) => {
   const companion = await getCompanion(id);
   const user = await currentUser();
 
-  const { name, subject, topic, duration } = companion;
+  const { name, subject, topic, duration, author } = companion;
 
   if (!user) redirect("/sign-in");
   if (!name) redirect("/companions");
@@ -53,6 +53,8 @@ const CompanionSession = async ({ params }: CompanionSessionPageProps) => {
         companionId={id}
         userName={user.firstName!}
         userImage={user.imageUrl!}
+        authorId={author}
+        currentUserId={user.id}
       />
     </main>
   );

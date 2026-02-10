@@ -7,8 +7,11 @@ import {
   getRecentSessions,
 } from "@/lib/actions/companion.actions";
 import { getSubjectColor } from "@/lib/utils";
+import { currentUser } from "@clerk/nextjs/server";
 
 const Page = async () => {
+  const user = await currentUser();
+  const currentUserId = user?.id ?? null;
   const companions = await getAllCompanions({ limit: 3 });
   const recentSessionsCompanions = await getRecentSessions(10);
 
@@ -22,6 +25,7 @@ const Page = async () => {
             key={companion.id}
             {...companion}
             color={getSubjectColor(companion.subject)}
+            currentUserId={currentUserId}
           />
         ))}
       </section>

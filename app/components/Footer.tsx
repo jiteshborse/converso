@@ -4,7 +4,7 @@ export default function Footer() {
       <div className="container mx-auto px-4 py-6">
         <div className="flex justify-center">
           <p className="text-sm text-gray-600">
-            Made with ❤️ by Nitin Govardhane
+            Made with ❤️ by Jitesh Borse
           </p>
         </div>
       </div>

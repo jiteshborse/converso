@@ -7,7 +7,7 @@ An AI-powered learning platform that delivers real-time, voice-driven, and inter
 [![Supabase](https://img.shields.io/badge/Supabase-PostgreSQL-green?style=flat-square&logo=supabase)](https://supabase.com/)
 
 **Final Year Mini Project**  
-Developed by Nitin Govardhane & Jitesh Borse  
+Developed by Jitesh Borse & Nitin Govardhane  
 MIT-WPU | Master of Computer Applications | 2024-2026
 
 ## About Converso
@@ -25,20 +25,6 @@ Converso is a customizable AI-powered learning platform delivered as a Software 
 - User profile and progress tracking
 - Responsive design across all devices
 - Automated error tracking with Sentry
-
-## Screenshots
-
-### Home Page
-
-![Converso Home Page](./public/images/Screenshot1.png)
-
-### Companion Library
-
-![Companion Library](./public/images/Screenshot2.png)
-
-### Learning Session
-
-![Learning Session](./public/images/Screenshot3.png)
 
 ## Tech Stack
 
@@ -77,7 +63,7 @@ Converso is a customizable AI-powered learning platform delivered as a Software 
 
 ```bash
 # Clone the repository
-git clone https://github.com/GovardhaneNitin/converso.git
+git clone https://github.com/jiteshborse/converso.git
 
 # Navigate to project directory
 cd converso
@@ -103,11 +89,6 @@ npm run build
 # Start production server
 npm start
 ```
-
-## Contributors
-
-**Nitin Govardhane** - [GitHub](https://github.com/GovardhaneNitin)  
-**Jitesh Borse** - Co-Developer
 
 MIT World Peace University (MIT-WPU)  
 Master of Computer Applications | 2024-2026

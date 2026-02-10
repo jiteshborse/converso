@@ -6,9 +6,13 @@ import { vapi } from "@/lib/vapi.sdk";
 import Image from "next/image";
 import Lottie, { LottieRefCurrentProps } from "lottie-react";
 import soundwaves from "@/constants/soundwaves.json";
-import { addToSessionHistory } from "@/lib/actions/companion.actions";
+import {
+  addToSessionHistory,
+  deleteCompanion,
+} from "@/lib/actions/companion.actions";
 import type { Message } from "@/types/vapi";
 import type { CompanionComponentProps, SavedMessage } from "@/types";
+import { useRouter } from "next/navigation";
 
 enum CallStatus {
   INACTIVE = "INACTIVE",
@@ -26,7 +30,10 @@ const CompanionComponent = ({
   userImage,
   style,
   voice,
+  authorId,
+  currentUserId,
 }: CompanionComponentProps) => {
+  const router = useRouter();
   const [callStatus, setCallStatus] = useState<CallStatus>(CallStatus.INACTIVE);
   const [isSpeaking, setIsSpeaking] = useState(false);
   const [isMuted, setIsMuted] = useState(false);
@@ -35,6 +42,8 @@ const CompanionComponent = ({
   const [retryCount, setRetryCount] = useState(0);
   const [isReconnecting, setIsReconnecting] = useState(false);
   const [lastError, setLastError] = useState<string | null>(null);
+  const [isDeleting, setIsDeleting] = useState(false);
+  const canDelete = authorId === currentUserId;
 
   const lottieRef = useRef<LottieRefCurrentProps>(null);
 
@@ -191,6 +200,25 @@ const CompanionComponent = ({
     setLastError(null);
   };
 
+  const handleDelete = async () => {
+    if (!canDelete || isDeleting) return;
+    const confirmed = window.confirm(
+      "Delete this companion? This cannot be undone."
+    );
+    if (!confirmed) return;
+
+    setIsDeleting(true);
+    try {
+      await deleteCompanion(companionId);
+      router.push("/companions");
+      router.refresh();
+    } catch (error) {
+      console.error("Failed to delete companion:", error);
+    } finally {
+      setIsDeleting(false);
+    }
+  };
+
   return (
     <section className="flex flex-col h-[70vh]">
       <section className="flex gap-8 max-sm:flex-col">
@@ -286,6 +314,15 @@ const CompanionComponent = ({
                 : "Connecting"
               : "Start Session"}
           </button>
+          {canDelete && (
+            <button
+              className="mt-3 w-full rounded-lg py-2 text-sm font-semibold text-red-700 border border-red-200 hover:border-red-300 hover:text-red-800 disabled:opacity-50"
+              onClick={handleDelete}
+              disabled={isDeleting}
+            >
+              {isDeleting ? "Deleting..." : "Delete Companion"}
+            </button>
+          )}
           {callStatus !== CallStatus.ACTIVE && lastError && (
             <div className="mt-2 text-xs text-red-600">
               {lastError}

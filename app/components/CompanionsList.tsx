@@ -9,6 +9,7 @@ import {
   TableRow,
 } from "@/app/components/ui/table";
 import { cn, getSubjectColor } from "@/lib/utils";
+import type { Companion } from "@/types";
 import Image from "next/image";
 import { useNavigation } from "./NavigationProvider";
 

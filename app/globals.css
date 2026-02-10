@@ -154,6 +154,9 @@ body {
   .companion-bookmark {
     @apply px-2 bg-black rounded-4xl flex items-center h-full aspect-square cursor-pointer;
   }
+  .companion-delete {
+    @apply px-2 bg-red-600 text-white rounded-4xl flex items-center h-full aspect-square cursor-pointer transition-colors hover:bg-red-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-400 focus-visible:ring-offset-2 focus-visible:ring-offset-white;
+  }
   .input {
     @apply !border-black !bg-white focus-visible:!ring-0 focus-visible:!border-black !w-full;
   }
