@@ -1,6 +1,6 @@
 "use client";
 
-import { SignInButton, SignedIn, SignedOut, UserButton } from "@clerk/nextjs";
+import { SignInButton, Show, UserButton } from "@clerk/nextjs";
 import Image from "next/image";
 import NavItems from "@/app/components/NavItems";
 import { useNavigation } from "./NavigationProvider";
@@ -29,14 +29,14 @@ const Navbar = () => {
       </div>
       <div className="flex items-center gap-8">
         <NavItems />
-        <SignedOut>
+        <Show when="signed-out">
           <SignInButton>
             <button className="btn-signin">Sign In</button>
           </SignInButton>
-        </SignedOut>
-        <SignedIn>
+        </Show>
+        <Show when="signed-in">
           <UserButton />
-        </SignedIn>
+        </Show>
       </div>
     </nav>
   );

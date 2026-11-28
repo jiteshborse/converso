@@ -17,8 +17,15 @@ export default function Page() {
   
   useEffect(() => {
     async function checkConnectivity() {
-      const result = await Sentry.diagnoseSdkConnectivity();
-      setIsConnected(result !== 'sentry-unreachable');
+      const diagnose = (
+        Sentry as unknown as {
+          diagnoseSdkConnectivity?: () => Promise<string>;
+        }
+      ).diagnoseSdkConnectivity;
+      if (typeof diagnose === "function") {
+        const result = await diagnose();
+        setIsConnected(result !== 'sentry-unreachable');
+      }
     }
     checkConnectivity();
   }, []);

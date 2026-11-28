@@ -93,22 +93,47 @@ const CompanionComponent = ({
       setVolumeLevel(level);
     };
 
-    const onError = (error: Error) => {
-      console.error("Vapi Error:", error);
-      setLastError(error?.message ?? "Unknown error");
-      if (
-        typeof error?.message === "string" &&
-        error.message
-          .toLowerCase()
-          .includes("transport changed to disconnected")
-      ) {
+    const onError = async (rawError: unknown) => {
+      const errObj = rawError as {
+        type?: string;
+        stage?: string;
+        message?: string;
+        error?: unknown;
+      };
+
+      let message = errObj?.message;
+      const inner = errObj?.error;
+
+      if (!message && inner instanceof Response) {
+        try {
+          const body = await inner.clone().text();
+          message = `Vapi API ${inner.status}: ${body || inner.statusText}`;
+        } catch {
+          message = `Vapi API ${inner.status} ${inner.statusText}`;
+        }
+      } else if (!message && inner instanceof Error) {
+        message = inner.message;
+      } else if (!message && typeof inner === "object" && inner !== null) {
+        const innerMsg = (inner as { message?: string }).message;
+        message = innerMsg || JSON.stringify(inner);
+      } else if (!message && rawError instanceof Error) {
+        message = rawError.message;
+      }
+
+      const finalMessage = message || "Failed to start Vapi voice session";
+      console.warn("Vapi Error:", finalMessage, rawError);
+      setLastError(finalMessage);
+
+      if (errObj?.type === "start-method-error") {
+        setCallStatus(CallStatus.INACTIVE);
+      }
+
+      const lower = finalMessage.toLowerCase();
+      if (lower.includes("transport changed to disconnected")) {
         void attemptReconnect();
         return;
       }
-      if (
-        typeof error?.message === "string" &&
-        error.message.toLowerCase().includes("permission")
-      ) {
+      if (lower.includes("permission")) {
         alert(
           "Microphone permissions are required. Please allow mic access in your browser and restart the session."
         );
@@ -158,7 +183,7 @@ const CompanionComponent = ({
     };
 
     // @ts-expect-error - Vapi types don't match the actual API signature for assistantOverrides
-    vapi.start(configureAssistant(voice, style), assistantOverrides);
+    await vapi.start(configureAssistant(voice, style), assistantOverrides);
   };
 
   const handleCall = async () => {
@@ -268,7 +293,7 @@ const CompanionComponent = ({
           <div className="user-avatar">
             <Image
               src={userImage}
-              alt={userName}
+              alt={userName || "User avatar"}
               width={130}
               height={130}
               className="rounded-lg"

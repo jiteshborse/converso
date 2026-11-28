@@ -51,7 +51,12 @@ const CompanionSession = async ({ params }: CompanionSessionPageProps) => {
       <CompanionComponent
         {...companion}
         companionId={id}
-        userName={user.firstName!}
+        userName={
+          user.firstName ||
+          user.username ||
+          user.emailAddresses[0]?.emailAddress ||
+          "Learner"
+        }
         userImage={user.imageUrl!}
         authorId={author}
         currentUserId={user.id}

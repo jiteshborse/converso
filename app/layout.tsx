@@ -23,20 +23,18 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <ClerkProvider appearance={{ variables: { colorPrimary: "#fe5933" } }}>
-      <html lang="en">
-        <body
-          className={`${bricolage.variable} antialiased`}
-          suppressHydrationWarning
-        >
+    <html lang="en">
+      <body
+        className={`${bricolage.variable} antialiased`}
+        suppressHydrationWarning
+      ><ClerkProvider appearance={{ variables: { colorPrimary: "#fe5933" } }}>
           <NavigationProvider>
             <LoadingBar />
             <Navbar />
             {children}
             <Footer />
           </NavigationProvider>
-        </body>
-      </html>
-    </ClerkProvider>
+        </ClerkProvider></body>
+    </html>
   );
 }

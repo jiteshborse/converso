@@ -194,32 +194,34 @@ export const getUserCompanions = async (userId: string) => {
 
 export const newCompanionPermissions = async () => {
   const { userId, has } = await auth();
+  if (!userId) return false;
+
   const supabase = createSupabaseClient();
 
-  let limit = 0;
+  let limit = 3;
 
   if (has({ plan: "pro" })) {
     return true;
+  } else if (
+    has({ feature: "10_companion_limit" }) ||
+    has({ plan: "standard" }) ||
+    has({ plan: "core" })
+  ) {
+    limit = 10;
   } else if (has({ feature: "3_companion_limit" })) {
     limit = 3;
-  } else if (has({ feature: "10_companion_limit" })) {
-    limit = 10;
   }
 
-  const { data, error } = await supabase
+  const { count, error } = await supabase
     .from("companions")
-    .select("id", { count: "exact" })
+    .select("id", { count: "exact", head: true })
     .eq("author", userId);
 
   if (error) throw new Error(error.message);
 
-  const companionCount = data?.length;
+  const companionCount = count ?? 0;
 
-  if (companionCount >= limit) {
-    return false;
-  } else {
-    return true;
-  }
+  return companionCount < limit;
 };
 
 export const addBookmark = async (companionId: string) => {

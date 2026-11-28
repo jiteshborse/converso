@@ -45,7 +45,7 @@ const Profile = async () => {
               <div className="relative flex-shrink-0">
                 <Image
                   src={user.imageUrl}
-                  alt={user.firstName!}
+                  alt={user.firstName || user.username || "User profile"}
                   width={140}
                   height={140}
                   className="rounded-2xl border-4 border-white shadow-lg object-cover"

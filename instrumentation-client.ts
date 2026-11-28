@@ -4,13 +4,15 @@
 
 import * as Sentry from "@sentry/nextjs";
 
+const replay = (
+  Sentry as unknown as { replayIntegration?: () => unknown }
+).replayIntegration;
+
 Sentry.init({
   dsn: "https://62352c59068e5eb6f0473a75396be39c@o4509755536900096.ingest.us.sentry.io/4509927606976512",
 
   // Add optional integrations for additional features
-  integrations: [
-    Sentry.replayIntegration(),
-  ],
+  integrations: replay ? [replay() as never] : [],
 
   // Define how likely traces are sampled. Adjust this value in production, or use tracesSampler for greater control.
   tracesSampleRate: 1,
